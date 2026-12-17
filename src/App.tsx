@@ -657,6 +657,9 @@ export default function App() {
   });
 
   // Editable Product Brochure Catalog State (Add, Edit, Update, Delete in Administrator Panel)
+  const normalizeWeightText = (text: string): string =>
+    text.replace(/20\s*ກຣາມ/g, '30 ກຣາມ').replace(/\b20\s*g\b/gi, '30g');
+
   const [productBrochures, setProductBrochures] = useState<
     ProductBrochureItem[]
   >(() => {
@@ -665,7 +668,18 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          return parsed.map((item: ProductBrochureItem) => ({
+            ...item,
+            badgeLo: normalizeWeightText(item.badgeLo || ''),
+            badgeEn: normalizeWeightText(item.badgeEn || ''),
+            nameLo: normalizeWeightText(item.nameLo || ''),
+            nameEn: normalizeWeightText(item.nameEn || ''),
+            categoryLo: normalizeWeightText(item.categoryLo || ''),
+            categoryEn: normalizeWeightText(item.categoryEn || ''),
+            netWeight: normalizeWeightText(item.netWeight || ''),
+            highlightsLo: normalizeWeightText(item.highlightsLo || ''),
+            highlightsEn: normalizeWeightText(item.highlightsEn || ''),
+          }));
         }
       }
     } catch {
@@ -705,7 +719,7 @@ export default function App() {
     nameEn: '',
     categoryLo: 'ຄຣີມໄຂ່ມຸກບຳລຸງຜິວໜ້າ (Pearl Facial Cream)',
     categoryEn: 'Luxury Pearl Facial Skincare',
-    netWeight: '20g',
+    netWeight: '30g',
     retailPriceLak: 350000,
     memberPriceLak: 350000,
     commissionNoteLo:
@@ -941,7 +955,7 @@ export default function App() {
     heroSubtitleLo:
       'ຟື້ນຟູຜິວໜ້າໃຫ້ຂາວກະຈ່າງໃສ ລົດຝ້າ ກະ ຈຸດດ່າງດຳ ແລະ ປົກປ້ອງແສງແດດ 2-in-1 ພ້ອມລະບົບຕົວແທນຈຳໜ່າຍ 4 ແພັກເກັດ ຮັບເງິນຄ່າຄອມມິດຊັ່ນ 4 ຊັ້ນທັນທີ.',
     heroSubtitleEn:
-      'Experience radiant skin rejuvenation with authentic Pearl Brightening Cream (20g) and Two-in-One Whitening & Moisturizing Sunscreen Isolation—paired with our 4-Package, 4-Level distributor commission system.',
+      'Experience radiant skin rejuvenation with authentic Pearl Brightening Cream (30g) and Two-in-One Whitening & Moisturizing Sunscreen Isolation—paired with our 4-Package, 4-Level distributor commission system.',
     heroBannerImage: './assets/aistudio/01_44092b0f.jpg',
     brandLogoImage: './assets/aistudio/02_478ebe23.jpg',
     heroGalleryImages: [
@@ -965,8 +979,8 @@ export default function App() {
     textureStrip: [
       {
         url: './assets/aistudio/12_2f3b8bcc.jpg',
-        captionLo: 'ກະປຸກຄຣິສຕັດທອງຄຳ 20 ກຣາມ',
-        captionEn: '20g Crystal Gold Jar',
+        captionLo: 'ກະປຸກຄຣິສຕັດທອງຄຳ 30 ກຣາມ',
+        captionEn: '30g Crystal Gold Jar',
       },
       {
         url: './assets/aistudio/05_660aaf46.jpg',
@@ -994,7 +1008,7 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<LandingContentState> | null;
         if (parsed && typeof parsed === 'object') {
-          return {
+          const merged = {
             ...DEFAULT_LANDING_CONTENT,
             ...parsed,
             heroGalleryImages:
@@ -1007,6 +1021,24 @@ export default function App() {
               parsed.textureStrip.length > 0
                 ? parsed.textureStrip
                 : DEFAULT_LANDING_CONTENT.textureStrip,
+          };
+          return {
+            ...merged,
+            heroBadgeLo: normalizeWeightText(merged.heroBadgeLo),
+            heroBadgeEn: normalizeWeightText(merged.heroBadgeEn),
+            heroTitleLo: normalizeWeightText(merged.heroTitleLo),
+            heroTitleEn: normalizeWeightText(merged.heroTitleEn),
+            heroSubtitleLo: normalizeWeightText(merged.heroSubtitleLo),
+            heroSubtitleEn: normalizeWeightText(merged.heroSubtitleEn),
+            storyTitleLo: normalizeWeightText(merged.storyTitleLo),
+            storyTitleEn: normalizeWeightText(merged.storyTitleEn),
+            storyDescLo: normalizeWeightText(merged.storyDescLo),
+            storyDescEn: normalizeWeightText(merged.storyDescEn),
+            textureStrip: merged.textureStrip.map((item) => ({
+              ...item,
+              captionLo: normalizeWeightText(item.captionLo || ''),
+              captionEn: normalizeWeightText(item.captionEn || ''),
+            })),
           };
         }
       }
@@ -8134,7 +8166,7 @@ export default function App() {
       nameEn: 'New PL Skincare Luxury Brightening Formula',
       categoryLo: 'ຄຣີມໄຂ່ມຸກບຳລຸງຜິວໜ້າ (Pearl Facial Cream)',
       categoryEn: 'Luxury Pearl Facial Rejuvenation',
-      netWeight: '20g',
+      netWeight: '30g',
       retailPriceLak: 474000,
       memberPriceLak: 390000,
       commissionNoteLo:
@@ -11768,7 +11800,7 @@ export default function App() {
       productId: defaultProd ? defaultProd.id : 'prod_botanical_serum',
       productName: defaultProd
         ? defaultProd.name
-        : 'PL Pearl Care Face Brightening Cream 20g',
+        : 'PL Pearl Care Face Brightening Cream 30g',
       quantity: 1,
       unitPrice: unitBase,
       totalAmount: unitBase,
@@ -26531,8 +26563,8 @@ export default function App() {
                     }
                     placeholder={
                       lang === 'lo'
-                        ? 'ຕົວຢ່າງ: ຄຣີມໄຂ່ມຸກບຳລຸງຜິວໜ້າໃສ PL Pearl Care Face 20g'
-                        : 'e.g. PL Pearl Care Face — Luxury Pearl Brightening Cream 20g'
+                        ? 'ຕົວຢ່າງ: ຄຣີມໄຂ່ມຸກບຳລຸງຜິວໜ້າໃສ PL Pearl Care Face 30g'
+                        : 'e.g. PL Pearl Care Face — Luxury Pearl Brightening Cream 30g'
                     }
                     className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#8B6528]"
                   />
@@ -27491,8 +27523,8 @@ export default function App() {
                         </p>
                         <p className="text-xs text-[#E6D7C3] mt-0.5">
                           {lang === 'lo'
-                            ? 'ຄຣີມໄຂ່ມຸກ Pearl Care Face 20g · ຄຣີມກັນແດດ Sunscreen Isolation'
-                            : 'Pearl Care Face 20g · Two-in-One Sunscreen Isolation'}
+                            ? 'ຄຣີມໄຂ່ມຸກ Pearl Care Face 30g · ຄຣີມກັນແດດ Sunscreen Isolation'
+                            : 'Pearl Care Face 30g · Two-in-One Sunscreen Isolation'}
                         </p>
                       </div>
                     </div>
@@ -27513,8 +27545,8 @@ export default function App() {
                     <div className="pt-2 flex flex-wrap items-center gap-2 text-xs text-[#F5DF98] font-medium">
                       <span>
                         {lang === 'lo'
-                          ? 'ຄຣີມໄຂ່ມຸກແທ້ 20 ກຣາມ'
-                          : 'Pearl Brightening 20g'}
+                          ? 'ຄຣີມໄຂ່ມຸກແທ້ 30 ກຣາມ'
+                          : 'Pearl Brightening 30g'}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>
@@ -28474,7 +28506,7 @@ export default function App() {
                     <p className="text-sm font-bold mt-0.5">
                       {lang === 'lo'
                         ? 'ຄຣີມໄຂ່ມຸກບຳລຸງຜິວໜ້າໃສ ຝາຄຣິສຕັດທອງຄຳ ຂອງແທ້ 100%'
-                        : 'Authentic Crystal-Lid Pearl Brightening Cream (20g)'}
+                        : 'Authentic Crystal-Lid Pearl Brightening Cream (30g)'}
                     </p>
                   </div>
                 </div>
